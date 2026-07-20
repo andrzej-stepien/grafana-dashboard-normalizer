@@ -1,0 +1,62 @@
+{
+  "name": "grafana-dashboard-normalizer",
+  "version": "0.1.0",
+  "description": "Canonicalize Grafana dashboard JSON for clean git diffs. Strip volatile fields, renumber panels, sort keys. Zero runtime dependencies, CLI + library.",
+  "keywords": [
+    "grafana",
+    "dashboard",
+    "json",
+    "normalize",
+    "canonical",
+    "git-diff",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andrzej-stepien/grafana-dashboard-normalizer.git"
+  },
+  "homepage": "https://github.com/andrzej-stepien/grafana-dashboard-normalizer#readme",
+  "bugs": "https://github.com/andrzej-stepien/grafana-dashboard-normalizer/issues",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "gdnorm": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "tsup": "8.5.1",
+    "typescript": "5.7.2",
+    "vitest": "4.1.10"
+  },
+  "overrides": {
+    "tsup": {
+      "esbuild": "0.28.1"
+    }
+  }
+}
